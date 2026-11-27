@@ -39,10 +39,12 @@
 
 [hidden] { display: none !important; }
 
-body {
+/* Chrome injects `body { font-size: 75% }` into extension pages; override it. */
+html body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
+  font: 14px/1.5 system-ui, -apple-system, "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
 }
 
 h1, h2, p { margin: 0; }
