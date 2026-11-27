@@ -1,0 +1,17 @@
+<!doctype html><html><body><pre id="out"></pre><script>
+const jobs = [["icon-small.svg",16],["icon-small.svg",32],["icon.svg",48],["icon.svg",128]];
+(async () => {
+  const lines = [];
+  for (const [src, size] of jobs) {
+    const img = new Image(); img.src = src; await img.decode();
+    const c = document.createElement("canvas"); c.width = c.height = size;
+    const ctx = c.getContext("2d"); ctx.imageSmoothingQuality = "high";
+    // draw at 4x then downsample for crisp small sizes
+    const big = document.createElement("canvas"); big.width = big.height = size * 4;
+    big.getContext("2d").drawImage(img, 0, 0, size * 4, size * 4);
+    ctx.drawImage(big, 0, 0, size, size);
+    lines.push(size + " " + c.toDataURL("image/png"));
+  }
+  document.getElementById("out").textContent = lines.join("\n");
+})();
+</script></body></html>

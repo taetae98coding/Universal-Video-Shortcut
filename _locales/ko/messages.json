@@ -1,0 +1,176 @@
+{
+  "extName": {
+    "message": "Universal Video Shortcut"
+  },
+  "extShortName": {
+    "message": "Video Shortcut"
+  },
+  "extDescription": {
+    "message": "모든 웹사이트의 동영상에서 쓸 수 있는 맞춤 단축키: 앞/뒤로 감기, 배속 조절, 누르는 동안 빠르게 재생."
+  },
+  "action_seekForward": {
+    "message": "앞으로 감기"
+  },
+  "action_seekBackward": {
+    "message": "뒤로 감기"
+  },
+  "action_speedUp": {
+    "message": "배속 올리기"
+  },
+  "action_speedDown": {
+    "message": "배속 내리기"
+  },
+  "action_setSpeed": {
+    "message": "배속 지정"
+  },
+  "action_holdSpeed": {
+    "message": "누르는 동안 배속"
+  },
+  "desc_seekForward": {
+    "message": "$VALUE$초 앞으로",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "desc_seekBackward": {
+    "message": "$VALUE$초 뒤로",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "desc_speedUp": {
+    "message": "배속 +$VALUE$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "desc_speedDown": {
+    "message": "배속 −$VALUE$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "desc_setSpeed": {
+    "message": "$VALUE$배속으로 재생",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "desc_holdSpeed": {
+    "message": "누르는 동안 $VALUE$배속",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "unit_seconds": {
+    "message": "초"
+  },
+  "unit_rate": {
+    "message": "배"
+  },
+  "valueLabel_seconds": {
+    "message": "이동 시간"
+  },
+  "valueLabel_step": {
+    "message": "변경 단위"
+  },
+  "valueLabel_rate": {
+    "message": "배속"
+  },
+  "options_title": {
+    "message": "단축키 설정"
+  },
+  "options_subtitle": {
+    "message": "어떤 웹사이트의 동영상이든 원하는 단축키로 조작하세요."
+  },
+  "section_general": {
+    "message": "일반"
+  },
+  "opt_enabled": {
+    "message": "단축키 사용"
+  },
+  "opt_enabled_hint": {
+    "message": "끄면 모든 키가 웹사이트의 기본 동작대로 처리됩니다."
+  },
+  "opt_overlay": {
+    "message": "화면에 상태 표시"
+  },
+  "opt_overlay_hint": {
+    "message": "“+10s”, “1.5x” 같은 피드백을 동영상 위에 잠깐 보여줍니다."
+  },
+  "section_shortcuts": {
+    "message": "단축키"
+  },
+  "shortcuts_hint": {
+    "message": "키 버튼을 누른 뒤 원하는 키 조합을 입력하세요. 입력창에 글을 쓰는 중에는 단축키가 동작하지 않습니다."
+  },
+  "col_action": {
+    "message": "동작"
+  },
+  "col_value": {
+    "message": "값"
+  },
+  "col_key": {
+    "message": "키"
+  },
+  "btn_add": {
+    "message": "단축키 추가"
+  },
+  "btn_reset": {
+    "message": "기본값으로 되돌리기"
+  },
+  "btn_delete": {
+    "message": "삭제"
+  },
+  "btn_clear_key": {
+    "message": "키 지우기"
+  },
+  "key_none": {
+    "message": "미지정"
+  },
+  "key_recording": {
+    "message": "키를 누르세요… (Esc: 취소)"
+  },
+  "opt_tapToPlayPause": {
+    "message": "짧게 누르면 재생/일시정지"
+  },
+  "warn_conflict": {
+    "message": "다른 단축키와 키가 겹칩니다. 위에 있는 단축키만 동작합니다."
+  },
+  "warn_no_key": {
+    "message": "키가 지정되지 않았습니다."
+  },
+  "status_saved": {
+    "message": "저장됨"
+  },
+  "confirm_reset": {
+    "message": "모든 단축키를 기본값으로 되돌릴까요?"
+  },
+  "empty_shortcuts": {
+    "message": "단축키가 없습니다. 추가해서 시작해 보세요."
+  },
+  "popup_enabled": {
+    "message": "단축키 사용"
+  },
+  "popup_open_options": {
+    "message": "단축키 편집"
+  },
+  "popup_empty": {
+    "message": "설정된 단축키가 없습니다."
+  },
+  "popup_tip": {
+    "message": "재생 중인 동영상(없으면 가장 큰 동영상)에 적용됩니다."
+  }
+}

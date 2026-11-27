@@ -1,0 +1,89 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Universal Video Shortcut</title>
+  <link rel="stylesheet" href="../shared/theme.css">
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <main class="page">
+    <header class="page-header">
+      <img class="logo" src="../../icons/icon-128.png" alt="" width="48" height="48">
+      <div>
+        <h1 data-i18n="options_title"></h1>
+        <p class="muted" data-i18n="options_subtitle"></p>
+      </div>
+    </header>
+
+    <section class="card">
+      <h2 data-i18n="section_general"></h2>
+      <label class="setting">
+        <span class="setting-text">
+          <span class="setting-title" data-i18n="opt_enabled"></span>
+          <span class="setting-hint" data-i18n="opt_enabled_hint"></span>
+        </span>
+        <input type="checkbox" class="switch" id="enabled">
+      </label>
+      <label class="setting">
+        <span class="setting-text">
+          <span class="setting-title" data-i18n="opt_overlay"></span>
+          <span class="setting-hint" data-i18n="opt_overlay_hint"></span>
+        </span>
+        <input type="checkbox" class="switch" id="showOverlay">
+      </label>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <h2 data-i18n="section_shortcuts"></h2>
+        <button type="button" class="btn btn-ghost" id="reset" data-i18n="btn_reset"></button>
+      </div>
+      <p class="setting-hint" data-i18n="shortcuts_hint"></p>
+
+      <div class="list-head" aria-hidden="true">
+        <span data-i18n="col_action"></span>
+        <span data-i18n="col_value"></span>
+        <span data-i18n="col_key"></span>
+        <span></span>
+      </div>
+      <ul class="shortcut-list" id="list"></ul>
+      <p class="empty muted" id="empty" data-i18n="empty_shortcuts" hidden></p>
+
+      <button type="button" class="btn btn-primary add" id="add">
+        <span aria-hidden="true">＋</span> <span data-i18n="btn_add"></span>
+      </button>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" data-i18n="status_saved"></div>
+
+  <template id="row-template">
+    <li class="shortcut">
+      <div class="row">
+        <select class="field action" data-i18n-aria-label="col_action"></select>
+        <label class="field value-field">
+          <span class="value-label"></span>
+          <input type="number" class="value" inputmode="decimal">
+          <span class="unit"></span>
+        </label>
+        <div class="key-field">
+          <button type="button" class="field key-button"></button>
+          <button type="button" class="icon-btn clear-key" data-i18n-title="btn_clear_key" data-i18n-aria-label="btn_clear_key">⌫</button>
+        </div>
+        <button type="button" class="icon-btn delete" data-i18n-title="btn_delete" data-i18n-aria-label="btn_delete">✕</button>
+      </div>
+      <label class="extra tap-option" hidden>
+        <input type="checkbox" class="tap">
+        <span data-i18n="opt_tapToPlayPause"></span>
+      </label>
+      <p class="warning" hidden></p>
+    </li>
+  </template>
+
+  <script src="../shared/settings.js"></script>
+  <script src="../shared/ui.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

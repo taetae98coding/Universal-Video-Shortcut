@@ -1,35 +1,65 @@
 # Universal Video Shortcut
 
-A Chrome extension that allows you to navigate through video time using keyboard shortcuts on any website.
+A Chrome extension that adds **customizable keyboard shortcuts** to any `<video>` on any website — YouTube, Netflix, Vimeo, online courses, and everything else.
 
 ## Features
 
-This extension enables keyboard shortcuts for time navigation in video players on any website. You can use the same shortcuts on videos from YouTube, Netflix, Vimeo, and any other website.
+- **Fully customizable**: add, remove and rebind shortcuts, including modifier combos (Ctrl / Alt / Shift / ⌘).
+- **Six shortcut types**, each with a user-defined value:
 
-## Shortcuts
+  | Type | Value | Description |
+  | --- | --- | --- |
+  | Seek forward | seconds | Jump forward by N seconds |
+  | Seek backward | seconds | Jump backward by N seconds |
+  | Speed up | step | Increase playback speed by a step (e.g. +0.25x) |
+  | Slow down | step | Decrease playback speed by a step (e.g. −0.25x) |
+  | Set speed | speed | Jump straight to a fixed speed (e.g. 1x, 1.5x) |
+  | Hold to change speed | speed | Play at that speed only while the key is held (like YouTube's hold-Space for 2x). A short press can optionally toggle play/pause. |
 
-You can navigate through video time using the following keyboard shortcuts:
+- **On-screen feedback** (`+20s`, `1.5x`, …) on top of the video, toggleable.
+- **Popup** to quickly enable/disable the extension and review the active shortcuts.
+- Works in fullscreen, inside iframes and open shadow DOM.
+- Never interferes with typing: shortcuts are ignored in text fields, and keys are passed through to the page when there is no video.
+- Settings are synced across your Chrome profile (`chrome.storage.sync`).
+- English / 한국어 UI.
 
-- **`,` (comma)**: Move back 20 seconds
-- **`.` (period)**: Move forward 20 seconds
-- **`;` (semicolon)**: Move back 40 seconds
-- **`'` (apostrophe)**: Move forward 40 seconds
-- **`[` (left bracket)**: Move back 80 seconds
-- **`]` (right bracket)**: Move forward 80 seconds
+## Default shortcuts
+
+| Key | Action |
+| --- | --- |
+| `,` / `.` | Back / forward 20 seconds |
+| `;` / `'` | Back / forward 40 seconds |
+| `[` / `]` | Back / forward 80 seconds |
+| `-` / `=` | Speed −0.25x / +0.25x |
+| `\` | Reset to 1x |
+| `Space` (hold) | 2x while held, back to the previous speed on release. A short tap toggles play/pause. |
+
+All of these can be changed or removed from the settings page (click the extension icon → **Edit shortcuts**).
+
+## Which video is controlled?
+
+Shortcuts apply to every video that is currently playing. If nothing is playing, they apply to the largest visible video on the page.
 
 ## Installation
 
-You can install it from the Chrome Web Store:
-
 **[Install from Chrome Web Store](https://chromewebstore.google.com/detail/universal-video-shortcut/ihfdlbgmmodefmalflhochihemeckdge)**
 
-## Usage
+### Load from source
 
-1. Install the extension.
-2. Press the shortcuts above on a webpage with a video playing.
-3. All video elements on the page will move simultaneously.
+1. Open `chrome://extensions` and turn on **Developer mode**.
+2. Click **Load unpacked** and select this folder.
 
-## How It Works
+## Project structure
 
-This extension detects all `<video>` tags on webpages and manipulates the `currentTime` property of videos through keyboard events. Therefore, it works consistently across video players on any website.
-
+```
+manifest.json                  Manifest V3
+_locales/{en,ko}/messages.json Translations
+icons/                         Extension icons
+src/shared/settings.js         Settings model, defaults, storage, key helpers
+src/shared/ui.js               i18n + key-chip helpers for extension pages
+src/shared/theme.css           Shared design tokens (light/dark)
+src/content/content-script.js  Keyboard handling and video control
+src/background/service-worker.js  Seeds defaults and opens settings on install
+src/options/                   Shortcut editor
+src/popup/                     Toolbar popup
+```

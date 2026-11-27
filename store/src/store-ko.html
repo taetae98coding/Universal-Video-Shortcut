@@ -1,0 +1,161 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8"><style>h1{word-break:keep-all;letter-spacing:-0.045em}.sub{word-break:keep-all}</style>
+<style>
+  :root {
+    --g: linear-gradient(135deg, #ff8a4c 0%, #f43f6b 50%, #8b3cf7 100%);
+    font-family: "SF Pro Display", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: #000; }
+  .frame { display: none; position: relative; overflow: hidden; color: #fff; background: #0d0b14; }
+  .frame.on { display: block; }
+  .glow::before, .glow::after {
+    content: ""; position: absolute; border-radius: 50%; filter: blur(90px); opacity: .55; pointer-events: none;
+  }
+  .glow::before { width: 60%; height: 90%; left: -15%; top: -35%; background: #f43f6b; }
+  .glow::after { width: 55%; height: 90%; right: -15%; bottom: -45%; background: #8b3cf7; }
+  .grain { position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,.05) 1px, transparent 1px); background-size: 22px 22px; mask-image: linear-gradient(to bottom, #000, transparent 85%); }
+  .z { position: relative; z-index: 1; }
+
+  h1 { font-weight: 800; letter-spacing: -0.035em; line-height: 1.02; }
+  .grad-text { background: var(--g); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .sub { color: rgba(255,255,255,.72); font-weight: 450; line-height: 1.45; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 10px; padding: 7px 14px 7px 8px; border-radius: 999px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.12); font-weight: 600; font-size: 15px; color: rgba(255,255,255,.85); }
+  .eyebrow img { width: 24px; height: 24px; }
+
+  /* keycap */
+  .kc {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 64px; height: 64px; padding: 0 20px; border-radius: 16px;
+    background: linear-gradient(#ffffff, #e9e7f0);
+    color: #1b1530; font: 700 26px/1 ui-monospace, "SF Mono", Menlo, monospace;
+    box-shadow: 0 6px 0 #b9b3cc, 0 14px 28px rgba(0,0,0,.45), inset 0 -2px 0 rgba(0,0,0,.06);
+  }
+  .kc.sm { min-width: 44px; height: 44px; padding: 0 12px; border-radius: 11px; font-size: 18px; box-shadow: 0 4px 0 #b9b3cc, 0 8px 16px rgba(0,0,0,.4); }
+  .kc.pressed { transform: translateY(5px); box-shadow: 0 1px 0 #b9b3cc, 0 6px 14px rgba(0,0,0,.45), 0 0 0 4px rgba(244,63,107,.55), 0 0 40px rgba(244,63,107,.6); }
+
+  /* mock video player */
+  .player { position: relative; border-radius: 22px; overflow: hidden; box-shadow: 0 40px 80px -20px rgba(0,0,0,.8), 0 0 0 1px rgba(255,255,255,.08); background: #000; }
+  .scene { position: absolute; inset: 0; background: linear-gradient(180deg, #2a1b5e 0%, #c2457a 52%, #ffb86b 78%); }
+  .sun { position: absolute; width: 22%; aspect-ratio: 1; left: 58%; top: 40%; border-radius: 50%; background: radial-gradient(circle, #fff3c4 0%, #ffcf7a 45%, rgba(255,160,90,0) 70%); }
+  .mtn { position: absolute; inset: 0; }
+  .m1 { background: #3b1f57; clip-path: polygon(0 72%, 14% 52%, 27% 66%, 42% 44%, 58% 64%, 72% 50%, 86% 62%, 100% 48%, 100% 100%, 0 100%); }
+  .m2 { background: #1e1235; clip-path: polygon(0 84%, 18% 68%, 34% 80%, 52% 64%, 70% 80%, 88% 70%, 100% 78%, 100% 100%, 0 100%); }
+  .bar { position: absolute; left: 0; right: 0; bottom: 0; padding: 28px 24px 18px; background: linear-gradient(transparent, rgba(0,0,0,.65)); display: grid; gap: 12px; }
+  .track { height: 5px; border-radius: 3px; background: rgba(255,255,255,.3); position: relative; }
+  .track i { position: absolute; inset: 0 auto 0 0; border-radius: 3px; background: var(--g); }
+  .track b { position: absolute; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: #fff; }
+  .ctrl { display: flex; align-items: center; gap: 18px; font: 600 15px system-ui; color: rgba(255,255,255,.9); }
+  .ctrl .sp { margin-left: auto; padding: 3px 9px; border-radius: 7px; background: rgba(255,255,255,.18); }
+  .toast { position: absolute; left: 50%; top: 9%; transform: translateX(-50%); padding: 12px 26px; border-radius: 999px; background: rgba(17,17,20,.62); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,.18); font: 700 30px/1.1 system-ui; white-space: nowrap; }
+
+  .card-shot { border-radius: 18px; overflow: hidden; box-shadow: 0 40px 80px -20px rgba(0,0,0,.85), 0 0 0 1px rgba(255,255,255,.1); background: #f4f5f7; }
+  .card-shot img { display: block; width: 100%; }
+
+  .feat { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .f { padding: 20px 22px; border-radius: 18px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); display: grid; gap: 14px; }
+  .f .keys { display: flex; gap: 10px; align-items: center; }
+  .f h3 { font-size: 21px; font-weight: 700; letter-spacing: -0.01em; }
+  .f p { font-size: 15px; color: rgba(255,255,255,.65); line-height: 1.4; }
+  .plus { color: rgba(255,255,255,.5); font-weight: 700; }
+</style>
+</head>
+<body>
+
+<!-- 1. Hero screenshot 1280x800 -->
+<section class="frame glow" id="shot1" style="width:1280px;height:800px">
+  <div class="grain"></div>
+  <div class="z" style="position:absolute;left:80px;top:150px;width:470px;display:grid;gap:28px">
+    <span class="eyebrow"><img src="../../icons/icon-128.png">Universal Video Shortcut</span>
+    <h1 style="font-size:84px">내 단축키로,<br><span class="grad-text">모든 동영상을.</span></h1>
+    <p class="sub" style="font-size:22px">앞/뒤로 감기, 배속 조절, 누르는 동안 2배속까지. YouTube, Netflix, 인강 등 어떤 사이트에서든 원하는 키로 조작하세요.</p>
+  </div>
+  <div class="z" style="position:absolute;left:600px;top:150px;width:620px">
+    <div class="player" style="height:380px">
+      <div class="scene"></div><div class="sun"></div><div class="mtn m1"></div><div class="mtn m2"></div>
+      <div class="toast">2x&nbsp;▶▶</div>
+      <div class="bar">
+        <div class="track"><i style="width:38%"></i><b style="left:38%"></b></div>
+        <div class="ctrl"><span>❚❚</span><span>12:48 / 33:20</span><span class="sp">2x</span></div>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:18px;margin:44px 0 0 24px">
+      <span class="kc pressed" style="min-width:260px">Space</span>
+      <span class="sub" style="font-size:19px">누르고 있으면 2배속,<br>떼면 원래 속도로</span>
+    </div>
+  </div>
+</section>
+
+<!-- 2. Settings screenshot 1280x800 -->
+<section class="frame glow" id="shot2" style="width:1280px;height:800px">
+  <div class="grain"></div>
+  <div class="z" style="position:absolute;left:80px;top:0;bottom:0;width:430px;display:flex;flex-direction:column;justify-content:center;gap:26px">
+    <h1 style="font-size:64px">단축키를<br><span class="grad-text">내 마음대로.</span></h1>
+    <p class="sub" style="font-size:21px">동작을 고르고, 몇 초·몇 배속인지 정한 뒤 원하는 키를 누르면 끝. 조합키, 중복 경고, 자동 저장까지 지원합니다.</p>
+    <div style="display:flex;gap:12px;align-items:center;margin-top:6px">
+      <span class="kc sm">⌘</span><span class="plus">+</span><span class="kc sm">⇧</span><span class="plus">+</span><span class="kc sm">.</span>
+    </div>
+  </div>
+  <div class="z card-shot" style="position:absolute;left:570px;top:55px;width:660px;height:700px">
+    <img src="captures/options-ko.png" style="margin-top:-252px">
+  </div>
+</section>
+
+<!-- 3. Features screenshot 1280x800 -->
+<section class="frame glow" id="shot3" style="width:1280px;height:800px">
+  <div class="grain"></div>
+  <div class="z" style="position:absolute;left:80px;top:70px;width:780px;display:grid;gap:30px">
+    <h1 style="font-size:56px">여섯 가지 단축키,<br><span class="grad-text">값은 내가 정하기.</span></h1>
+    <div class="feat">
+      <div class="f"><div class="keys"><span class="kc sm">,</span><span class="kc sm">.</span></div><h3>뒤로 / 앞으로 감기</h3><p>원하는 초만큼 이동합니다.</p></div>
+      <div class="f"><div class="keys"><span class="kc sm">-</span><span class="kc sm">=</span></div><h3>배속 내리기 / 올리기</h3><p>정한 단위만큼 배속을 바꿉니다.</p></div>
+      <div class="f"><div class="keys"><span class="kc sm">\</span></div><h3>배속 지정</h3><p>1배속, 1.5배속, 3배속으로 바로.</p></div>
+      <div class="f"><div class="keys"><span class="kc sm" style="min-width:120px">Space</span></div><h3>누르는 동안 배속</h3><p>누르는 동안 2배속, 짧게 누르면 재생/정지.</p></div>
+    </div>
+  </div>
+  <div class="z card-shot" style="position:absolute;left:920px;top:110px;width:300px;height:548px;border-radius:16px">
+    <img src="captures/popup-ko.png">
+  </div>
+</section>
+
+<!-- Small promo tile 440x280 -->
+<section class="frame glow" id="promo" style="width:440px;height:280px">
+  <div class="z" style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 34px;gap:14px">
+    <img src="../../icons/icon-128.png" style="width:72px;height:72px;margin-left:-8px">
+    <h1 style="font-size:38px">내 단축키로,<br><span class="grad-text">모든 동영상을.</span></h1>
+  </div>
+  <div class="z" style="position:absolute;right:30px;bottom:38px;display:flex;gap:10px;align-items:center">
+    <span class="kc sm pressed" style="min-width:104px">Space</span>
+  </div>
+</section>
+
+<!-- Marquee 1400x560 -->
+<section class="frame glow" id="marquee" style="width:1400px;height:560px">
+  <div class="grain"></div>
+  <div class="z" style="position:absolute;left:90px;top:0;bottom:0;width:560px;display:flex;flex-direction:column;justify-content:center;gap:24px">
+    <span class="eyebrow" style="align-self:flex-start"><img src="../../icons/icon-128.png">Universal Video Shortcut</span>
+    <h1 style="font-size:80px">내 단축키로,<br><span class="grad-text">모든 동영상을.</span></h1>
+    <p class="sub" style="font-size:21px">모든 웹사이트에서 쓰는 감기·배속·2배속 단축키.</p>
+  </div>
+  <div class="z" style="position:absolute;left:720px;top:70px;width:600px">
+    <div class="player" style="height:340px">
+      <div class="scene"></div><div class="sun"></div><div class="mtn m1"></div><div class="mtn m2"></div>
+      <div class="toast">» +20s</div>
+      <div class="bar">
+        <div class="track"><i style="width:56%"></i><b style="left:56%"></b></div>
+        <div class="ctrl"><span>❚❚</span><span>18:40 / 33:20</span><span class="sp">1.5x</span></div>
+      </div>
+    </div>
+    <div style="display:flex;gap:14px;margin:34px 0 0 24px">
+      <span class="kc sm">,</span><span class="kc sm pressed">.</span><span class="kc sm">-</span><span class="kc sm">=</span><span class="kc sm" style="min-width:110px">Space</span>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.getElementById(location.hash.slice(1) || "shot1").classList.add("on");
+</script>
+</body>
+</html>

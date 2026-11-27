@@ -1,0 +1,176 @@
+{
+  "extName": {
+    "message": "Universal Video Shortcut"
+  },
+  "extShortName": {
+    "message": "Video Shortcut"
+  },
+  "extDescription": {
+    "message": "Customizable keyboard shortcuts for any video on any website: seek, change speed, hold to speed up."
+  },
+  "action_seekForward": {
+    "message": "Seek forward"
+  },
+  "action_seekBackward": {
+    "message": "Seek backward"
+  },
+  "action_speedUp": {
+    "message": "Speed up"
+  },
+  "action_speedDown": {
+    "message": "Slow down"
+  },
+  "action_setSpeed": {
+    "message": "Set speed"
+  },
+  "action_holdSpeed": {
+    "message": "Hold to change speed"
+  },
+  "desc_seekForward": {
+    "message": "Forward $VALUE$ s",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "desc_seekBackward": {
+    "message": "Back $VALUE$ s",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "desc_speedUp": {
+    "message": "Speed +$VALUE$x",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "desc_speedDown": {
+    "message": "Speed −$VALUE$x",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "desc_setSpeed": {
+    "message": "Play at $VALUE$x",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "desc_holdSpeed": {
+    "message": "$VALUE$x while held",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "unit_seconds": {
+    "message": "sec"
+  },
+  "unit_rate": {
+    "message": "x"
+  },
+  "valueLabel_seconds": {
+    "message": "Seconds"
+  },
+  "valueLabel_step": {
+    "message": "Step"
+  },
+  "valueLabel_rate": {
+    "message": "Speed"
+  },
+  "options_title": {
+    "message": "Shortcut settings"
+  },
+  "options_subtitle": {
+    "message": "Control any video on any website with your own keyboard shortcuts."
+  },
+  "section_general": {
+    "message": "General"
+  },
+  "opt_enabled": {
+    "message": "Enable shortcuts"
+  },
+  "opt_enabled_hint": {
+    "message": "Turn off to let websites handle every key as usual."
+  },
+  "opt_overlay": {
+    "message": "Show on-screen feedback"
+  },
+  "opt_overlay_hint": {
+    "message": "Briefly shows things like “+10s” or “1.5x” on top of the video."
+  },
+  "section_shortcuts": {
+    "message": "Shortcuts"
+  },
+  "shortcuts_hint": {
+    "message": "Click a key button and press the key combination you want. Shortcuts are ignored while typing in text fields."
+  },
+  "col_action": {
+    "message": "Action"
+  },
+  "col_value": {
+    "message": "Value"
+  },
+  "col_key": {
+    "message": "Key"
+  },
+  "btn_add": {
+    "message": "Add shortcut"
+  },
+  "btn_reset": {
+    "message": "Restore defaults"
+  },
+  "btn_delete": {
+    "message": "Delete"
+  },
+  "btn_clear_key": {
+    "message": "Clear key"
+  },
+  "key_none": {
+    "message": "Not set"
+  },
+  "key_recording": {
+    "message": "Press keys… (Esc to cancel)"
+  },
+  "opt_tapToPlayPause": {
+    "message": "Short press toggles play/pause"
+  },
+  "warn_conflict": {
+    "message": "Same key as another shortcut. Only the first one will work."
+  },
+  "warn_no_key": {
+    "message": "No key assigned."
+  },
+  "status_saved": {
+    "message": "Saved"
+  },
+  "confirm_reset": {
+    "message": "Replace all shortcuts with the defaults?"
+  },
+  "empty_shortcuts": {
+    "message": "No shortcuts yet. Add one to get started."
+  },
+  "popup_enabled": {
+    "message": "Shortcuts enabled"
+  },
+  "popup_open_options": {
+    "message": "Edit shortcuts"
+  },
+  "popup_empty": {
+    "message": "No shortcuts configured."
+  },
+  "popup_tip": {
+    "message": "Works on the playing video, or the largest one on the page."
+  }
+}
