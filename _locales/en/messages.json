@@ -171,6 +171,31 @@
     "message": "No shortcuts configured."
   },
   "popup_tip": {
-    "message": "Works on the playing video, or the largest one on the page."
+    "message": "Click an item to run it on the video in this tab."
+  },
+  "popup_status_playing": {
+    "message": "Playing at $RATE$x",
+    "placeholders": {
+      "rate": {
+        "content": "$1"
+      }
+    }
+  },
+  "popup_status_paused": {
+    "message": "Paused · $RATE$x",
+    "placeholders": {
+      "rate": {
+        "content": "$1"
+      }
+    }
+  },
+  "popup_no_video": {
+    "message": "No video found in this tab."
+  },
+  "popup_unavailable": {
+    "message": "Not available on this page. If the page was open before installing, reload it."
+  },
+  "popup_hold_hint": {
+    "message": "Click to turn on, click again to go back"
   }
 }

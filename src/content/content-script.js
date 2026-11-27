@@ -10,7 +10,7 @@
   if (globalThis.__uvsContentScriptLoaded) return;
   globalThis.__uvsContentScriptLoaded = true;
 
-  const { RATE_MIN, RATE_MAX, clamp, round2, eventMatchesKey } = globalThis.UVS;
+  const { ACTIONS, RATE_MIN, RATE_MAX, clamp, round2, eventMatchesKey } = globalThis.UVS;
 
   /** How long a key must be held before a "hold" shortcut kicks in (ms). */
   const HOLD_DELAY = 250;
@@ -163,6 +163,45 @@
       togglePlay(videos.filter((v) => v.isConnected));
     }
   }
+
+  // ---------------------------------------------------------------------------
+  // Toolbar popup: run a shortcut by clicking it
+  // ---------------------------------------------------------------------------
+
+  /** Rates saved by a popup-toggled "hold" shortcut (a popup click can't be held). */
+  let popupHold = null;
+
+  function togglePopupHold(shortcut, videos) {
+    if (popupHold) {
+      for (const [v, rate] of popupHold) setRate(v, rate);
+      popupHold = null;
+    } else {
+      popupHold = new Map(videos.map((v) => [v, v.playbackRate]));
+      for (const v of videos) setRate(v, shortcut.value);
+    }
+    showOverlay(videos[0], `${videos[0].playbackRate}x${popupHold ? " ▶▶" : ""}`);
+  }
+
+  function videoStatus(videos) {
+    const v = videos[0];
+    return { rate: v.playbackRate, paused: v.paused, holdActive: !!popupHold };
+  }
+
+  chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
+    if (message?.type !== "uvs:status" && message?.type !== "uvs:run") return;
+
+    // Frames without a video stay silent so a frame that has one can answer.
+    const videos = findTargetVideos();
+    if (videos.length === 0) return;
+
+    if (message.type === "uvs:run") {
+      const shortcut = message.shortcut;
+      if (!shortcut || !ACTIONS[shortcut.action]) return;
+      if (shortcut.action === "holdSpeed") togglePopupHold(shortcut, videos);
+      else runShortcut(shortcut, videos);
+    }
+    sendResponse(videoStatus(videos));
+  });
 
   // ---------------------------------------------------------------------------
   // Keyboard handling
